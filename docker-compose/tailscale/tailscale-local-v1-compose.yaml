@@ -1,0 +1,27 @@
+---
+services:
+  ts-local:
+    image: tailscale/tailscale:latest
+    container_name: ts-local
+    hostname: ts-local
+    environment:
+      - TS_AUTHKEY=${KEY}
+      - TS_EXTRA_ARGS=--advertise-tags=tag:container
+      - TS_ROUTES={INTERNAL_SUBNET}
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_USERSPACE=false
+    volumes:
+      - ${TS_VOLUME}:/var/lib/tailscale
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - net_admin
+    # network_mode: host
+    networks:
+      hosting:
+        ipv4_address: ${STATIC_DOCKER_NETWORK_IPV4}
+    restart: unless-stopped
+
+networks:
+  hosting:
+    external: true
