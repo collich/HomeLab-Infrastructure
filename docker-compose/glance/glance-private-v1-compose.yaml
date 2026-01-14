@@ -1,0 +1,17 @@
+---
+services:
+  glance:
+    container_name: glance
+    image: glanceapp/glance
+    restart: unless-stopped
+    volumes:
+      - ${GLANCE_CONFIG}:/app/config
+    ports:
+      - '127.0.0.1:8082:8080'
+    networks:
+      hosting:
+        ipv4_address: ${STATIC_DOCKER_NETWORK_IPV4}
+  
+networks:
+  hosting:
+    external: true

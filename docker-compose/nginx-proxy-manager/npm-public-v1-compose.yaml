@@ -1,0 +1,19 @@
+---
+services:
+  app:
+    image: jc21/nginx-proxy-manager:latest
+    restart: unless-stopped
+    container_name: npm
+    environment:
+      TZ: ${TIMEZONE}
+    ports:
+      - '127.0.0.1:81:81'
+      - '443:443'
+    volumes:
+      - ${NPM_DATA}:/data
+      - ${NPM_LEC}:/etc/letsencrypt
+
+networks:
+  default:
+    external: true
+    name: hosting
